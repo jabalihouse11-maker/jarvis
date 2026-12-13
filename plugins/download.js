@@ -19,17 +19,17 @@ System({
     type: "download",
 	desc: "download terabox file"
   }, async (msg, match) => {
-       match = (await extractUrlsFromText(match || msg.reply_message.text))[0];
-       if (!isUrl(match)) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
-       if (!match || !match.includes("tera")) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
-       const { result } = await getJson(api + "download/terabox?url=" + match);
-       for (const { filename, downloadUrl } of result) {
-	       await msg.send(downloadUrl, 'document', {
-		       fileName: filename,
-		       mimetype: require('mime-types').lookup(filename) || 'application/octet-stream',
-		       caption: '*Enjoy brother 🤍*'
+	match = (await extractUrlsFromText(match || msg.reply_message.text))[0];
+	if (!isUrl(match)) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
+    if (!match || !match.includes("tera")) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
+    const { result } = await getJson(api + "download/terabox?url=" + match);
+    for (const { filename, downloadUrl } of result) {
+		await msg.send(downloadUrl, 'document', {
+			fileName: filename,
+		    mimetype: require('mime-types').lookup(filename) || 'application/octet-stream',
+		    caption: '*Enjoy brother 🤍*'
 		});
-       };
+	};
 });
 
 System({
