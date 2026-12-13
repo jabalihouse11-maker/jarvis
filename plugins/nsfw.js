@@ -5,9 +5,9 @@ const { extractUrlsFromText, getJson, isUrl } = require('./client/');
 System({
 	pattern: '(xnxx|xvd)',
 	fromMe: isPrivate,
-  nsfw: true,
-	type: "download",
-  desc: "xnxx downloader",
+	nsfw: true,
+	type: "download",	
+	desc: "xnxx downloader",
 }, async (message, match) => {
   match = match || message.reply_message.text;
   if(!match) return await message.reply("_*need a query*_");
