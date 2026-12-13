@@ -22,7 +22,8 @@ System({
 	match = (await extractUrlsFromText(match || msg.reply_message.text))[0];
 	if (!isUrl(match)) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
     if (!match || !match.includes("tera")) return msg.reply("*Reply to Terabox url or provide a Terabox url*");
-    const { result } = await getJson(api + "download/terabox?url=" + match);
+	const { result } = await getJson(api + "download/terabox?url=" + encodeURIComponent(match));
+	if (!result?.length) return msg.reply("*No files found in this Terabox link*");
     for (const { filename, downloadUrl } of result) {
 		await msg.send(downloadUrl, 'document', {
 			fileName: filename,
