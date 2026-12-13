@@ -21,6 +21,6 @@ System({
 	// filter veno ?
     if(!result.length) return await message.reply("_*No results found*_");
     let values = result.sort(() => Math.random() - 0.5).slice(0, 5).map((v, i) => ({ displayText: `${i + 1}. ${v.title.slice(0, 90)}`, id: `xnxx ${v.link}` }));
-    await message.send(`\nResults for: ${match}\n\n`, { values, onlyOnce: true, withPrefix: true, participates: [message.sender] }, "poll");
+    await message.send(`\nResults for: ${match}\n\n`, { values, onlyOnce: false, withPrefix: true, participates: [message.sender] }, "poll");
   };
 });
