@@ -31,6 +31,7 @@ System({
 		    caption: '*Enjoy brother 🤍*'
 		});
 	};
+	return msg;
 });
 
 System({
